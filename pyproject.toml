@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "password-generator-mobin"
+version = "0.1.0"
+description = "Secure password generator with GUI and CLI"
+readme = "README.md"
+authors = [{ name = "Mobin Yousefi", email = "" }]
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+dependencies = [
+  "pyperclip>=1.8",
+]
+
+[project.urls]
+Homepage = "https://github.com/mobinyousefi-cs"
+
+[project.scripts]
+password-gen = "password_generator.cli:main"
+gui-password = "password_generator.app:main"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E203"]
+
+[tool.black]
+line-length = 100
+target-version = ["py39"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+pythonpath = ["src"]
